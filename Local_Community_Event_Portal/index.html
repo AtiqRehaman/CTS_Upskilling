@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Event Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section-block">
+      <div id="welcomeBanner" class="banner">
+        <h1 class="highlight" align="center">Welcome to Local Community Event Portal</h1>
+      </div>
+    </section>
+
+    <section id="events" class="section-block">
+      <h2>Upcoming Community Events</h2>
+      <div class="controls">
+        <label for="categoryFilter">Filter by category:</label>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="workshop">Workshop</option>
+          <option value="meetup">Meetup</option>
+          <option value="conference">Conference</option>
+          <option value="social">Social</option>
+        </select>
+        <span id="feeMessage">Event fee: Rs.0</span>
+      </div>
+      <div id="eventList" class="event-grid"></div>
+
+      <h3>Event Gallery</h3>
+      <table class="eventGallery">
+        <tr>
+          <td><img src="./event1.jpg" class="gallery-image" ondblclick="enlargeEventImage(this)" alt="Community presentation" title="Community presentation"></td>
+          <td><img src="./event3.jpg"  class="gallery-image" ondblclick="enlargeEventImage(this)" alt="Networking event" title="Networking event"></td>
+          <td><img src="./event2.jpg"  class="gallery-image" ondblclick="enlargeEventImage(this)" alt="Workshop" title="Workshop"></td>
+        </tr>
+        <tr>
+          <td><img src="./event4.jpg" class="gallery-image" ondblclick="enlargeEventImage(this)" alt="Presentation" title="Presentation"></td>
+          <td><img src="./event5.jpg" class="gallery-image" ondblclick="enlargeEventImage(this)" alt="Community volunteers" title="Community volunteers"></td>
+          <td><img src="./event6.jpg" class="gallery-image" ondblclick="enlargeEventImage(this)" alt="Street festival" title="Street festival"></td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="register" class="section-block">
+      <h2>Event Registration</h2>
+      <form id="registrationForm">
+        <div class="form-grid">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Atiq" required autofocus />
+
+          <label for="emailAddress">Email Address</label>
+          <input type="email" id="emailAddress" name="emailAddress" placeholder="atiq@sample.com" required />
+
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="1234567890" onblur="validatePhone()" required />
+
+          <label for="eventDate">Preferred Date</label>
+          <input type="date" id="eventDate" name="eventDate" required />
+
+          <label for="eventType">Event Type</label>
+          <select id="eventType" name="eventType" onchange="updateEventFee()" required>
+            <option value="workshop">Workshop</option>
+            <option value="meetup">Meetup</option>
+            <option value="conference">Conference</option>
+            <option value="social">Social</option>
+          </select>
+
+          <label for="comments">Message</label>
+          <textarea id="comments" name="comments" rows="4" placeholder="Tell us your interests..." onkeydown="trackFeedbackChars()" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="submitButton" onclick="submitRegistration()">Submit Registration</button>
+          <button type="button" id="clearPrefsBtn" onclick="clearPreferences()">Clear Preferences</button>
+        </div>
+
+        <div class="form-status">
+          <output id="formMessage" name="formMessage">Please complete the form.</output>
+          <span id="charCount">0 / 250 characters</span>
+        </div>
+      </form>
+    </section>
+
+    <section id="videoInvite" class="section-block">
+      <h2>Video Invitation</h2>
+      <video id="promoVideo" width="100%" controls oncanplay="toggleVideoReady()">
+        <source src="./event-promo-video.mp4" type="video/mp4" />
+        Your browser does not support video playback.
+      </video>
+      <!-- <p id="videoStatus">Loading video...</p> -->
+    </section>
+
+    <section id="location" class="section-block">
+      <h2>Find Nearby Events</h2>
+      <p>Click the button to get your current location and see nearby event coordinates.</p>
+      <button type="button" onclick="findNearbyEvents()">Find Nearby Events</button>
+      <div id="locationOutput" class="location-box"></div>
+    </section>
+
+    <section id="contact" class="section-block columns-2">
+      <h2>Contact & Help</h2>
+      <p>Mail to community@sample.com for any inquiries.</p>
+      <ul>
+
+        <li>Email: community@sample.com</li>
+        <li>Phone: +91 7019221777</li>
+      </ul>
+      <p class="note">
+        Use Chrome DevTools to inspect layout, monitor console messages, and debug interactive portal behavior.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local Community Event Portal &copy; 2026</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
